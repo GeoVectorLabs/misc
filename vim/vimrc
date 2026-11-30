@@ -1,42 +1,55 @@
+
+" ==========================================
+" Basic Vim Configuration
+" ==========================================
+
 set nocompatible
-set cursorline
+
+" Display
+syntax on
+highlight Comment ctermfg=DarkCyan guifg=#80cbc4
+
+set number
 set ruler
+set cursorline
 set showcmd
 set showmode
-set backspace=indent,eol,start
-set nobackup
-set nu
 set showmatch
-set smartcase
-set foldenable
-set foldmethod=syntax
 set showtabline=2
-set autoindent
-set shiftwidth=4
-set tabstop=4
-set softtabstop=4
-set expandtab
-set wrap
-set history=1000
+set laststatus=2
+
+" Search
 set hlsearch
-set mouse=a
-filetype plugin on
+set smartcase
+
+" Editing
+set encoding=utf-8
+set autoindent
+set backspace=indent,eol,start
+set history=1000
+set wrap
+
+" Filetype detection and plugins
 filetype plugin indent on
-syntax on
-colorscheme colorsbox-material
-scriptencoding utf-8
-set ofu=syntaxcomplete#Complete
- 
- 
-if has('statusline')
-        set laststatus=2
- 
-" Broken down into easily includeable segments
- 
-    set statusline=%<%f\ " Filename
-set statusline+=%w%h%m%r " Options
-set statusline+=\ [%{&ff}/%Y] " filetype
-set statusline+=\ [%{getcwd()}] " current dir
-"set statusline+=\ [A=\%03.3b/H=\%02.2B] " ASCII / Hexadecimal value of char
-set statusline+=%=%-14.(%l,%c%V%)\ %p%% " Right aligned file nav info
-endif
+
+" Python: PEP 8 indentation (4 spaces)
+autocmd FileType python setlocal tabstop=4 softtabstop=4 shiftwidth=4 expandtab smartindent
+
+" Mouse
+set mouse=a
+
+" macOS clipboard integration
+set clipboard=unnamed
+
+" Keyboard shortcuts
+vnoremap <C-c> "*y
+inoremap <C-v> <C-r>*
+
+" ==========================================
+" Status Line
+" ==========================================
+
+set statusline=%<%f\ %w%h%m%r
+set statusline+=\ [%{&ff}/%Y]
+set statusline+=\ [%{getcwd()}]
+set statusline+=%=%-14.(%l,%c%V%)\ %p%%
